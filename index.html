@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gunjan Satish Pohokar | Engineering Portfolio</title>
+  <meta name="description" content="Personal portfolio of Gunjan Satish Pohokar — IT Engineering Undergraduate at MIT Academy of Engineering.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['Outfit','Space Grotesk','sans-serif'], mono: ['JetBrains Mono','monospace'] }
+      }}
+    }
+  </script>
+
+  <style>
+    :root {
+      --indigo: #6366f1;
+      --cyan: #06b6d4;
+      --purple: #a855f7;
+      --pink: #ec4899;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #04060f; font-family: 'Outfit', sans-serif; color: #e2e8f0; min-height: 100vh; overflow-x: hidden; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #04060f; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#6366f1, #06b6d4); border-radius: 4px; }
+
+    /* ── BACKGROUND ── */
+    .bg-dots { background-image: radial-gradient(rgba(99,102,241,.13) 1.5px, transparent 1.5px); background-size: 26px 26px; }
+    .bg-grid { background-image: linear-gradient(rgba(6,182,212,.03) 1px,transparent 1px), linear-gradient(90deg,rgba(6,182,212,.03) 1px,transparent 1px); background-size: 56px 56px; }
+
+    /* ── SPLASH ── */
+    #splash { position:fixed; inset:0; z-index:9999; background:#04060f; display:flex; flex-direction:column; align-items:center; justify-content:center; transition: opacity .8s ease, visibility .8s ease; }
+    #splash.out { opacity:0; visibility:hidden; pointer-events:none; }
+    .splash-ring { width:130px; height:130px; border-radius:50%; border:3px solid transparent; border-top-color:#6366f1; border-right-color:#06b6d4; border-bottom-color:#a855f7; animation: spin 1.1s linear infinite; margin-bottom:28px; }
+    .splash-ring2 { position:absolute; width:160px; height:160px; border-radius:50%; border:1px solid transparent; border-left-color:rgba(168,85,247,.4); border-right-color:rgba(236,72,153,.4); animation: spin 2.5s linear infinite reverse; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .splash-hi { font:600 12px/1 'JetBrains Mono',monospace; color:#06b6d4; letter-spacing:5px; text-transform:uppercase; opacity:0; animation: riseUp .5s ease .3s forwards; }
+    .splash-nm { font:900 clamp(26px,5vw,46px)/1 'Outfit',sans-serif; color:#fff; margin-top:10px; opacity:0; animation: riseUp .5s ease .6s forwards; }
+    .splash-tg { font:500 11px/1 'JetBrains Mono',monospace; color:#6366f1; letter-spacing:4px; text-transform:uppercase; margin-top:10px; opacity:0; animation: riseUp .5s ease .9s forwards; }
+    @keyframes riseUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* ── PARTICLES ── */
+    .particle { position:fixed; border-radius:50%; pointer-events:none; z-index:0; animation: particleFloat linear infinite; }
+    @keyframes particleFloat { 0%{transform:translateY(100vh) rotate(0deg);opacity:0} 10%{opacity:.6} 90%{opacity:.3} 100%{transform:translateY(-10vh) rotate(720deg);opacity:0} }
+
+    /* ── BLOBS ── */
+    .blob { position:fixed; border-radius:50%; filter:blur(100px); pointer-events:none; z-index:0; }
+    .blob-a { width:600px; height:600px; background:rgba(99,102,241,.07); top:5%; left:-5%; animation: blobMove 14s ease-in-out infinite; }
+    .blob-b { width:500px; height:500px; background:rgba(6,182,212,.07); top:40%; right:-5%; animation: blobMove 18s ease-in-out infinite reverse; }
+    .blob-c { width:450px; height:450px; background:rgba(168,85,247,.06); bottom:5%; left:20%; animation: blobMove 11s ease-in-out infinite 2s; }
+    .blob-d { width:350px; height:350px; background:rgba(236,72,153,.05); bottom:15%; right:10%; animation: blobMove 15s ease-in-out infinite 1s reverse; }
+    @keyframes blobMove { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(40px,-50px) scale(1.06)} 66%{transform:translate(-30px,30px) scale(.96)} }
+
+    /* ── NAV ── */
+    .nav-item { position:relative; padding:6px 0; font-size:14px; font-weight:500; color:#94a3b8; cursor:pointer; transition:color .2s; border:none; background:none; font-family:'Outfit',sans-serif; }
+    .nav-item::after { content:''; position:absolute; bottom:0; left:0; width:0; height:2px; background:linear-gradient(90deg,#6366f1,#06b6d4); border-radius:1px; transition:width .25s ease; }
+    .nav-item:hover, .nav-item.active { color:#a5b4fc; }
+    .nav-item.active::after, .nav-item:hover::after { width:100%; }
+
+    /* ── SECTION SPA & ANIMATIONS ── */
+    .page-section { display:none; }
+    .page-section.active { display:block; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInLeft {
+      from { opacity: 0; transform: translateX(-32px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(32px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes zoomIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes flipIn {
+      from { opacity: 0; transform: rotateX(-30deg) translateY(20px); }
+      to   { opacity: 1; transform: rotateX(0) translateY(0); }
+    }
+    .active .stagger-item { animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .active .stagger-left  { animation: fadeInLeft  0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .active .stagger-right { animation: fadeInRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .active .stagger-zoom  { animation: zoomIn      0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .active .stagger-flip  { animation: flipIn      0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    /* ── 3D TILT CARD ── */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease, box-shadow 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-card .card-inner { transform: translateZ(8px); }
+
+    /* ── NEON BORDER ANIMATION ── */
+    @keyframes neonBorder {
+      0%,100% { border-color: rgba(99,102,241,.3); box-shadow: 0 0 8px rgba(99,102,241,.2); }
+      33%  { border-color: rgba(6,182,212,.5);  box-shadow: 0 0 16px rgba(6,182,212,.3); }
+      66%  { border-color: rgba(168,85,247,.4); box-shadow: 0 0 12px rgba(168,85,247,.25); }
+    }
+    .neon-border { animation: neonBorder 4s ease-in-out infinite; }
+
+    /* ── DANCING CHARACTERS ── */
+    .d-char { display:inline-block; animation: dance 2.8s ease-in-out infinite; }
+    @keyframes dance { 0%,100%{transform:translateY(0) rotate(0)} 25%{transform:translateY(-10px) rotate(-3deg)} 75%{transform:translateY(5px) rotate(2deg)} }
+
+    /* ── GRADIENT TEXT ── */
+    .gtext { background:linear-gradient(135deg,#6366f1,#06b6d4,#a855f7,#ec4899); background-size:300% 300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:gshift 5s ease infinite; }
+    @keyframes gshift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+    /* ── GLOW PULSE ── */
+    @keyframes glowPulse { 0%,100%{box-shadow:0 0 8px rgba(99,102,241,.5)} 50%{box-shadow:0 0 22px rgba(99,102,241,.9),0 0 44px rgba(6,182,212,.3)} }
+    .glow { animation:glowPulse 2.5s ease-in-out infinite; }
+
+    /* ── CYAN GLOW ── */
+    @keyframes cyanGlow { 0%,100%{box-shadow:0 0 6px rgba(6,182,212,.4)} 50%{box-shadow:0 0 20px rgba(6,182,212,.8),0 0 40px rgba(6,182,212,.2)} }
+    .glow-cyan { animation: cyanGlow 2s ease-in-out infinite; }
+
+    /* ── CARD & HOVER EFFECTS ── */
+    .card {
+      background: rgba(10,15,35,.78);
+      border: 1px solid rgba(99,102,241,.22);
+      border-radius: 18px;
+      transition: transform .35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .35s ease, border-color .35s ease;
+      backdrop-filter: blur(2px);
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 32px 80px rgba(99,102,241,.28), 0 0 0 1px rgba(99,102,241,.35);
+      border-color: rgba(99,102,241,.6);
+    }
+    .card:hover img { transform: scale(1.04) !important; }
+    .card:hover .stag { transform: translateY(-2px); background:rgba(99,102,241,.2); }
+
+    /* ── PROJECT CARD EXTRA GLOW ── */
+    .proj-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 19px;
+      background: linear-gradient(135deg, rgba(99,102,241,0), rgba(6,182,212,0));
+      transition: background 0.4s ease;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .proj-card:hover::before {
+      background: linear-gradient(135deg, rgba(99,102,241,.15), rgba(6,182,212,.1));
+    }
+
+    /* ── TIMELINE INTERACTION ── */
+    .stagger-item:hover .tdot {
+      background: #06b6d4 !important;
+      box-shadow: 0 0 16px #06b6d4, 0 0 32px #06b6d4, 0 0 48px rgba(6,182,212,.4) !important;
+      transform: scale(1.3);
+    }
+    .tdot { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, box-shadow 0.3s; }
+
+    /* ── TIMELINE DOT PULSE ── */
+    @keyframes tdot {
+      0%  { box-shadow: 0 0 0 0 rgba(99,102,241,.7); }
+      50% { box-shadow: 0 0 0 10px rgba(99,102,241,0); }
+      100%{ box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+    }
+    .tdot { animation: tdot 2.2s ease infinite; }
+
+    /* ── SKILL PROGRESS BARS ── */
+    .skill-bar-wrap { background: rgba(99,102,241,.1); border-radius:999px; height:6px; overflow:hidden; margin-top:4px; }
+    .skill-bar {
+      height:100%;
+      border-radius:999px;
+      background: linear-gradient(90deg,#6366f1,#06b6d4);
+      width: 0;
+      transition: width 1.4s cubic-bezier(0.16,1,0.3,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      animation: shimmer 1.8s infinite;
+    }
+    .skill-bar-active { /* set by JS */ }
+
+    /* ── SKILL TAG ── */
+    .stag { display:inline-flex; align-items:center; gap:4px; padding:4px 11px; border-radius:999px; font-size:11px; font-family:'JetBrains Mono',monospace; background:rgba(99,102,241,.1); border:1px solid rgba(99,102,241,.28); color:#a5b4fc; transition:transform 0.25s, background 0.25s, color 0.25s, box-shadow 0.25s; }
+    .stag:hover { background:rgba(99,102,241,.22); color:#c7d2fe; transform:translateY(-2px); box-shadow:0 4px 12px rgba(99,102,241,.25); }
+
+    /* ── SECTION TAG ── */
+    .sec-tag { display:inline-flex; align-items:center; gap:6px; padding:4px 12px; border-radius:999px; background:rgba(99,102,241,.1); border:1px solid rgba(99,102,241,.3); font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; color:#a5b4fc; text-transform:uppercase; letter-spacing:1.5px; }
+    .sec-dot { width:6px; height:6px; border-radius:50%; background:#06b6d4; animation:glowPulse 2s infinite; }
+
+    /* ── STAT BOX ── */
+    .stat-box { background:linear-gradient(135deg,rgba(99,102,241,.09),rgba(6,182,212,.05)); border:1px solid rgba(99,102,241,.22); border-radius:14px; padding:18px; text-align:center; transition:transform .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .3s, border-color .3s; }
+    .stat-box:hover { transform:translateY(-6px) scale(1.02); box-shadow:0 16px 44px rgba(99,102,241,.25); border-color:rgba(99,102,241,.45); }
+
+    /* ── COUNTER NUMBER ── */
+    @keyframes countUp { from{opacity:0;transform:scale(.7)} to{opacity:1;transform:scale(1)} }
+    .count-num { animation: countUp 0.5s ease both; }
+
+    /* ── INPUT ── */
+    .inp { background:rgba(15,18,40,.85); border:1px solid rgba(99,102,241,.22); border-radius:10px; padding:13px 16px; color:#fff; width:100%; font-family:'JetBrains Mono',monospace; font-size:13px; transition:border-color .2s,box-shadow .2s; }
+    .inp:focus { outline:none; border-color:rgba(99,102,241,.6); box-shadow:0 0 0 3px rgba(99,102,241,.1); }
+    .inp::placeholder { color:rgba(148,163,184,.4); }
+
+    /* ── PHOTO FRAME ── */
+    @keyframes frameRotate { 0%,100%{transform:rotate(0deg)} 25%{transform:rotate(1deg)} 75%{transform:rotate(-1deg)} }
+    .photo-frame { animation:frameRotate 6s ease-in-out infinite; }
+
+    /* ── FLOAT ── */
+    @keyframes floatUp { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+    .float-up { animation:floatUp 4s ease-in-out infinite; }
+
+    /* ── FLOAT SLOW ── */
+    @keyframes floatSlow { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-8px) rotate(3deg)} }
+    .float-slow { animation:floatSlow 6s ease-in-out infinite; }
+
+    /* ── SHIMMER ── */
+    @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+    .shimmer { background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent); background-size:200% 100%; animation:shimmer 2.5s infinite; }
+
+    /* ── WAVE ── */
+    .wave { display:inline-block; animation:waveHand 2.5s ease-in-out 3s 4; transform-origin:70% 70%; }
+    @keyframes waveHand { 0%,100%{transform:rotate(0)} 20%{transform:rotate(-22deg)} 40%{transform:rotate(15deg)} 60%{transform:rotate(-14deg)} 80%{transform:rotate(10deg)} }
+
+    /* ── TYPEWRITER CURSOR ── */
+    .cursor::after { content:'|'; color:#06b6d4; animation:blink .8s step-start infinite; }
+    @keyframes blink { 50%{opacity:0} }
+
+    /* ── RIBBON ── */
+    .ribbon { position:absolute; top:14px; right:-4px; background:linear-gradient(135deg,#6366f1,#06b6d4); color:#fff; font-size:9px; font-family:'JetBrains Mono',monospace; font-weight:700; padding:3px 10px; text-transform:uppercase; letter-spacing:1px; border-radius:3px 3px 0 3px; animation: ribbonPulse 2s ease-in-out infinite; }
+    .ribbon::before { content:''; position:absolute; bottom:-4px; right:0; width:4px; height:4px; background:#3730a3; clip-path:polygon(0 0,100% 0,100% 100%); }
+    @keyframes ribbonPulse { 0%,100%{box-shadow:0 4px 12px rgba(99,102,241,.4)} 50%{box-shadow:0 4px 20px rgba(6,182,212,.7)} }
+
+    /* ── GALLERY GRID ── */
+    .gallery-thumb { border-radius:12px; overflow:hidden; cursor:pointer; position:relative; border:1px solid rgba(99,102,241,.2); transition:transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s, border-color 0.3s; }
+    .gallery-thumb img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+    .gallery-thumb:hover { transform: scale(1.06) translateY(-4px) !important; box-shadow: 0 20px 44px rgba(99,102,241,.35) !important; border-color: rgba(6,182,212,.7) !important; }
+    .gallery-thumb:hover img { transform: scale(1.1) !important; }
+    .gallery-thumb::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg,transparent 60%,rgba(6,182,212,.08)); opacity:0; transition:opacity .3s; z-index:1; pointer-events:none; }
+    .gallery-thumb:hover::before { opacity:1; }
+
+    /* ── SCORE CARD ── */
+    .score-card { border-radius:16px; overflow:hidden; border:1px solid rgba(99,102,241,.25); background:rgba(6,10,24,.4); transition: border-color 0.3s, box-shadow 0.3s; }
+    .score-card img { width:100%; display:block; object-fit:contain; max-height:220px; transition:transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .score-card:hover img { transform:scale(1.04) !important; }
+    .score-card:hover { box-shadow: 0 8px 32px rgba(99,102,241,.2); border-color: rgba(6,182,212,.5); }
+
+    /* ── ACHIEVEMENT CARD SPECIAL ── */
+    .ach-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .ach-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(transparent, rgba(99,102,241,.06), transparent, rgba(6,182,212,.04), transparent);
+      animation: rotateConic 8s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rotateConic { to { transform: rotate(360deg); } }
+
+    /* ── CONTACT FORM BUTTON ── */
+    @keyframes sendPulse {
+      0%,100% { box-shadow: 0 6px 20px rgba(99,102,241,.35); }
+      50% { box-shadow: 0 10px 36px rgba(99,102,241,.6), 0 0 0 6px rgba(99,102,241,.08); }
+    }
+    .send-btn { animation: sendPulse 3s ease-in-out infinite; }
+
+    /* ── ACHIEVEMENT BADGE BOUNCE ── */
+    @keyframes badgeBounce {
+      0%,100% { transform: translateY(0) scale(1); }
+      40%     { transform: translateY(-5px) scale(1.04); }
+      60%     { transform: translateY(-2px) scale(1.02); }
+    }
+    .badge-bounce { animation: badgeBounce 3s ease-in-out infinite; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px) {
+      .blob-a,.blob-b,.blob-c,.blob-d { width:300px; height:300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ░░ BACKGROUND ░░ -->
+  <div class="bg-dots fixed inset-0 z-0 pointer-events-none opacity-90"></div>
+  <div class="bg-grid fixed inset-0 z-0 pointer-events-none"></div>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+  <div class="blob blob-d"></div>
+
+  <!-- ░░ FLOATING PARTICLES ░░ -->
+  <div id="particles"></div>
+
+  <!-- ░░ SPLASH ── -->
+  <div id="splash">
+    <div style="position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:28px;">
+      <div class="splash-ring"></div>
+      <div class="splash-ring2"></div>
+      <div style="position:absolute;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:22px;animation:glowPulse 2s ease-in-out infinite;">G</div>
+    </div>
+    <div class="splash-hi">👋 Welcome to the Portfolio of</div>
+    <div class="splash-nm" style="font-family:'Space Grotesk',sans-serif;font-weight:900;">Gunjan Satish Pohokar</div>
+    <div class="splash-tg">IT Engineering · DSA & Coding · Innovator</div>
+  </div>
+
+  <!-- ░░ WRAPPER ░░ -->
+  <div class="relative z-10">
+
+    <!-- ░░ STICKY NAV ░░ -->
+    <header class="sticky top-0 z-50" style="background:rgba(4,6,15,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(99,102,241,.2);box-shadow:0 4px 30px rgba(0,0,0,.4);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+
+          <!-- Brand -->
+          <button onclick="showSection('about')" class="flex items-center gap-3 cursor-pointer group" style="background:none;border:none;">
+            <div style="width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:16px;box-shadow:0 4px 16px rgba(99,102,241,.4);font-family:'Space Grotesk',sans-serif;">G</div>
+            <div style="text-align:left;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:9px;color:#06b6d4;display:block;letter-spacing:3px;text-transform:uppercase;">Portfolio</span>
+              <span style="font-weight:800;color:#fff;font-size:13px;letter-spacing:-.3px;font-family:'Space Grotesk',sans-serif;">Gunjan S. Pohokar</span>
+            </div>
+          </button>
+
+          <!-- Desktop Nav -->
+          <nav class="hidden md:flex items-center gap-8">
+            <button class="nav-item active" id="nav-about"       onclick="showSection('about')">About</button>
+            <button class="nav-item"        id="nav-projects"    onclick="showSection('projects')">Projects</button>
+            <button class="nav-item"        id="nav-education"   onclick="showSection('education')">Education</button>
+            <button class="nav-item"        id="nav-achievements" onclick="showSection('achievements')">Achievements</button>
+            <button class="nav-item"        id="nav-contact"     onclick="showSection('contact')">Contact</button>
+          </nav>
+
+          <!-- Social CTA -->
+          <div class="hidden lg:flex items-center gap-3">
+            <a href="https://github.com/gunjan-builds" target="_blank" style="padding:8px;color:#94a3b8;border-radius:10px;display:flex;transition:all .2s;" onmouseover="this.style.color='#fff';this.style.background='rgba(99,102,241,.2)';" onmouseout="this.style.color='#94a3b8';this.style.background='transparent';" title="GitHub">
+              <i data-lucide="github" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/gunjan-pohokar-435b12405/" target="_blank" style="padding:8px;color:#94a3b8;border-radius:10px;display:flex;transition:all .2s;" onmouseover="this.style.color='#fff';this.style.background='rgba(99,102,241,.2)';" onmouseout="this.style.color='#94a3b8';this.style.background='transparent';" title="LinkedIn">
+              <i data-lucide="linkedin" style="width:18px;height:18px;"></i>
+            </a>
+            <a href="mailto:gunjanpohokar2@gmail.com" style="display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace;box-shadow:0 4px 16px rgba(99,102,241,.35);transition:opacity .2s;" onmouseover="this.style.opacity='.88';" onmouseout="this.style.opacity='1';">
+              <i data-lucide="mail" style="width:13px;height:13px;"></i> Connect
+            </a>
+          </div>
+
+          <!-- Mobile Toggle -->
+          <button onclick="toggleMenu()" class="md:hidden" style="padding:8px;color:#94a3b8;border-radius:10px;background:none;border:none;cursor:pointer;">
+            <i id="menu-ico" data-lucide="menu" style="width:24px;height:24px;"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mob-menu" class="hidden md:hidden" style="background:#070c1a;border-top:1px solid rgba(99,102,241,.2);padding:16px 24px;">
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <button onclick="showSection('about');closeMenu()"       style="padding:10px 0;color:#94a3b8;font-size:14px;border:none;background:none;text-align:left;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;font-family:'Outfit',sans-serif;">About</button>
+          <button onclick="showSection('projects');closeMenu()"    style="padding:10px 0;color:#94a3b8;font-size:14px;border:none;background:none;text-align:left;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;font-family:'Outfit',sans-serif;">Projects</button>
+          <button onclick="showSection('education');closeMenu()"   style="padding:10px 0;color:#94a3b8;font-size:14px;border:none;background:none;text-align:left;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;font-family:'Outfit',sans-serif;">Education</button>
+          <button onclick="showSection('achievements');closeMenu()" style="padding:10px 0;color:#94a3b8;font-size:14px;border:none;background:none;text-align:left;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;font-family:'Outfit',sans-serif;">Achievements</button>
+          <button onclick="showSection('contact');closeMenu()"     style="padding:10px 0;color:#94a3b8;font-size:14px;border:none;background:none;text-align:left;cursor:pointer;font-family:'Outfit',sans-serif;">Contact</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding-top:12px;border-top:1px solid rgba(99,102,241,.2);margin-top:4px;">
+          <a href="https://github.com/gunjan-builds" target="_blank" style="color:#94a3b8;"><i data-lucide="github" style="width:20px;height:20px;"></i></a>
+          <a href="https://www.linkedin.com/in/gunjan-pohokar-435b12405/" target="_blank" style="color:#94a3b8;"><i data-lucide="linkedin" style="width:20px;height:20px;"></i></a>
+          <a href="mailto:gunjanpohokar2@gmail.com" style="display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;background:#6366f1;color:#fff;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:700;"><i data-lucide="mail" style="width:12px;height:12px;"></i>Connect</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ░░ PAGE SECTIONS ░░ -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+      <!-- ╔══════════════════════════════╗ -->
+      <!-- ║         ABOUT / HERO         ║ -->
+      <!-- ╚══════════════════════════════╝ -->
+      <section id="sec-about" class="page-section active">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+          <!-- Left -->
+          <div class="lg:col-span-7 space-y-7 stagger-item" style="animation-delay: 0.1s;">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span class="wave" style="font-size:2rem;">👋</span>
+              <span style="color:#94a3b8;font-size:16px;font-weight:500;">Hello there! Welcome to my portfolio</span>
+            </div>
+
+            <!-- Animated Name (Technical, space-grotesk layout) -->
+            <div>
+              <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(50px,7vw,80px);font-weight:900;line-height:1;color:#fff;letter-spacing:-2px;text-transform:uppercase;">GUNJAN</h1>
+              <h1 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(50px,7vw,80px);font-weight:900;line-height:1;margin-top:4px;letter-spacing:-2px;text-transform:uppercase;" id="dname"></h1>
+            </div>
+
+            <p style="font-family:'JetBrains Mono',monospace;font-size:16px;color:#a5b4fc;font-weight:600;" id="twrole" class="cursor"></p>
+
+            <p style="color:#94a3b8;font-size:15px;line-height:1.75;max-width:560px;">
+              IT Engineering undergraduate at MIT Academy of Engineering. While I deeply appreciate the beauty of mathematics, logic, and equations, I am equally passionate about programming and building systems. I have strong foundational knowledge of C, C++, and Python, and I am currently actively mastering Data Structures and Algorithms (DSA) to write highly optimized and structured code.
+            </p>
+
+            <!-- Balanced Math & Programming Highlight Boxes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4" style="max-width:580px;">
+              <!-- Box 1: Programming & DSA -->
+              <div class="stat-box flex items-center gap-3 text-left" style="background:rgba(99,102,241,.06);border-color:rgba(99,102,241,.3);">
+                <div style="padding:8px;border-radius:10px;background:rgba(99,102,241,.12);color:#6366f1;"><i data-lucide="code-2" style="width:20px;height:20px;"></i></div>
+                <div>
+                  <h4 style="font-size:12px;font-weight:800;color:#fff;font-family:'Space Grotesk',sans-serif;">Programming & DSA</h4>
+                  <p style="font-size:10px;color:#94a3b8;margin-top:1px;">Actively mastering DSA, C, C++, and Python.</p>
+                </div>
+              </div>
+              <!-- Box 2: Pure Math Passion -->
+              <div class="stat-box flex items-center gap-3 text-left" style="background:rgba(6,182,212,.06);border-color:rgba(6,182,212,.3);">
+                <div style="padding:8px;border-radius:10px;background:rgba(6,182,212,.12);color:#06b6d4;"><i data-lucide="sigma" style="width:20px;height:20px;"></i></div>
+                <div>
+                  <h4 style="font-size:12px;font-weight:800;color:#fff;font-family:'Space Grotesk',sans-serif;">Math & Quantitative Logic</h4>
+                  <p style="font-size:10px;color:#94a3b8;margin-top:1px;">Enjoy solving complex mathematical equations.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Skill Progress Bars -->
+            <div style="max-width:580px;">
+              <div style="font-size:9px;font-family:'JetBrains Mono',monospace;color:#6366f1;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">// Core Skills</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                    <span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#a5b4fc;">DSA & Algorithms</span>
+                    <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;">72%</span>
+                  </div>
+                  <div class="skill-bar-wrap"><div class="skill-bar" data-pct="72%"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                    <span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#67e8f9;">Mathematics & Logic</span>
+                    <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;">92%</span>
+                  </div>
+                  <div class="skill-bar-wrap"><div class="skill-bar" data-pct="92%" style="background:linear-gradient(90deg,#06b6d4,#a855f7);"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                    <span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#d8b4fe;">Python / C / C++</span>
+                    <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;">78%</span>
+                  </div>
+                  <div class="skill-bar-wrap"><div class="skill-bar" data-pct="78%" style="background:linear-gradient(90deg,#a855f7,#ec4899);"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                    <span style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#fbbf24;">Web Development</span>
+                    <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;">65%</span>
+                  </div>
+                  <div class="skill-bar-wrap"><div class="skill-bar" data-pct="65%" style="background:linear-gradient(90deg,#f59e0b,#ec4899);"></div></div>
+                </div>
+              </div>
+            </div>
+              <div class="grid grid-cols-2 gap-4" style="max-width:480px;">
+              <div class="stat-box">
+                <div class="gtext" style="font-size:22px;font-weight:900;font-family:'Space Grotesk',sans-serif;">B.Tech</div>
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;margin-top:4px;text-transform:uppercase;letter-spacing:1px;">IT Engineering</div>
+              </div>
+              <div class="stat-box">
+                <div class="gtext" style="font-size:22px;font-weight:900;font-family:'Space Grotesk',sans-serif;">MIT AOE</div>
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;margin-top:4px;text-transform:uppercase;letter-spacing:1px;">Alandi Pune</div>
+              </div>
+              <div class="stat-box" style="grid-column:span 2;">
+                <div style="font-size:13px;font-weight:600;color:#06b6d4;word-break:break-all;font-family:'JetBrains Mono',monospace;">gunjanpohokar2@gmail.com</div>
+                <div style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;margin-top:4px;text-transform:uppercase;letter-spacing:1px;">Email · Maharashtra, India</div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span class="stag"><i data-lucide="braces" style="width:11px;height:11px;"></i>DSA Learner</span>
+              <span class="stag"><i data-lucide="terminal" style="width:11px;height:11px;"></i>C / C++ & Python</span>
+              <span class="stag"><i data-lucide="binary" style="width:11px;height:11px;"></i>Math Enthusiast</span>
+              <span class="stag"><i data-lucide="cpu" style="width:11px;height:11px;"></i>Digital Logic</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:4px;">
+              <a href="https://github.com/gunjan-builds" target="_blank" style="display:flex;align-items:center;gap:8px;padding:13px 26px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 24px rgba(99,102,241,.35);transition:transform .2s,opacity .2s;text-decoration:none;font-family:'Space Grotesk',sans-serif;" onmouseover="this.style.transform='translateY(-2px)';this.style.opacity='.92'" onmouseout="this.style.transform='translateY(0)';this.style.opacity='1'">
+                <i data-lucide="github" style="width:16px;height:16px;"></i> GitHub Profile
+              </a>
+              <a href="https://www.linkedin.com/in/gunjan-pohokar-435b12405/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:13px 26px;border-radius:12px;border:1px solid rgba(99,102,241,.4);color:#c7d2fe;font-weight:600;font-size:14px;transition:all .2s;text-decoration:none;font-family:'Space Grotesk',sans-serif;" onmouseover="this.style.background='rgba(99,102,241,.15)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='transparent';this.style.transform='translateY(0)'">
+                <i data-lucide="linkedin" style="width:16px;height:16px;"></i> LinkedIn
+              </a>
+              <button onclick="showSection('contact')" style="display:flex;align-items:center;gap:8px;padding:13px 26px;border-radius:12px;border:1px solid rgba(6,182,212,.4);color:#67e8f9;font-weight:600;font-size:14px;background:none;cursor:pointer;transition:all .2s;font-family:'Space Grotesk',sans-serif;" onmouseover="this.style.background='rgba(6,182,212,.12)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='transparent';this.style.transform='translateY(0)'">
+                <i data-lucide="mail" style="width:16px;height:16px;"></i> Contact Me
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT — Profile Photo (Increased Size, Custom Cropped by user) -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end stagger-item" style="animation-delay: 0.25s;">
+            <div class="float-up" style="position:relative;">
+              <!-- Outer glow ring -->
+              <div style="position:absolute;inset:-16px;border-radius:28px;background:linear-gradient(135deg,rgba(99,102,241,.35),rgba(6,182,212,.25),rgba(168,85,247,.3));filter:blur(24px);animation:glowPulse 3s ease-in-out infinite;"></div>
+
+              <!-- Decorative corner brackets -->
+              <div style="position:absolute;top:-10px;left:-10px;width:28px;height:28px;border-top:3px solid #6366f1;border-left:3px solid #6366f1;border-radius:4px 0 0 0;z-index:2;"></div>
+              <div style="position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-top:3px solid #06b6d4;border-right:3px solid #06b6d4;border-radius:0 4px 0 0;z-index:2;"></div>
+              <div style="position:absolute;bottom:-10px;left:-10px;width:28px;height:28px;border-bottom:3px solid #06b6d4;border-left:3px solid #06b6d4;border-radius:0 0 0 4px;z-index:2;"></div>
+              <div style="position:absolute;bottom:-10px;right:-10px;width:28px;height:28px;border-bottom:3px solid #6366f1;border-right:3px solid #6366f1;border-radius:0 0 4px 0;z-index:2;"></div>
+
+              <!-- Photo Frame (Full visible display of user's cropped photo) -->
+              <div class="photo-frame" style="width:min(420px,85vw);height:min(500px,100vw);border-radius:22px;overflow:hidden;border:2px solid rgba(99,102,241,.5);box-shadow:0 30px 80px rgba(99,102,241,.25),0 0 0 1px rgba(6,182,212,.1);position:relative;">
+                <img src="./public/images/profile-photo.jpg.jpeg" alt="Gunjan Satish Pohokar"
+                     style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;"
+                     onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+                <!-- Shimmer overlay -->
+                <div class="shimmer" style="position:absolute;inset:0;pointer-events:none;"></div>
+              </div>
+
+              <!-- Status badge -->
+              <div class="glow" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 20px;border-radius:999px;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:700;box-shadow:0 8px 24px rgba(99,102,241,.5);">
+                ⚡ Open to Internships
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ╔══════════════════════════════╗ -->
+      <!-- ║          PROJECTS            ║ -->
+      <!-- ╚══════════════════════════════╝ -->
+      <section id="sec-projects" class="page-section">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:36px;" class="stagger-item" style="animation-delay: 0.05s;">
+          <div>
+            <div class="sec-tag" style="margin-bottom:10px;"><span class="sec-dot"></span>Featured Work</div>
+            <h2 style="font-size:clamp(30px,5vw,44px);font-weight:900;color:#fff;line-height:1.1;font-family:'Space Grotesk',sans-serif;letter-spacing:-1px;">Engineering Projects</h2>
+            <div style="width:64px;height:3px;background:linear-gradient(90deg,#6366f1,#06b6d4);border-radius:2px;margin-top:10px;"></div>
+          </div>
+          <div style="padding:8px 16px;border-radius:12px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.25);color:#a5b4fc;font-size:12px;font-family:'JetBrains Mono',monospace;font-weight:700;">4 Projects</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+          <!-- P1 -->
+          <div class="card p-6 flex flex-col stagger-item tilt-card" style="position:relative;animation-delay: 0.15s;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;background:#0f172a;padding:4px 10px;border-radius:6px;">PROJECT / 001</span>
+            </div>
+            <h3 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Space Grotesk',sans-serif;">Indrayani River Tourism Website</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+              <span class="stag">HTML5</span><span class="stag">CSS3</span><span class="stag">JavaScript</span><span class="stag">Responsive</span>
+            </div>
+            <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:14px;">A responsive web app promoting regional tourism and the cultural significance of the Indrayani River.</p>
+            <div style="background:rgba(99,102,241,.08);border-left:2px solid #6366f1;padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:18px;font-size:12px;color:#94a3b8;">
+              <span style="display:block;font-size:9px;font-family:'JetBrains Mono',monospace;color:#a5b4fc;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Problem Statement</span>
+              Centralized, accessible travel info for regional tourists — intuitive, visually engaging UI.
+            </div>
+            <div style="position:relative;height:180px;background:#0f172a;border-radius:14px;overflow:hidden;border:1px solid rgba(99,102,241,.2);">
+              <img id="p1-img" src="./public/images/project11.png" alt="Indrayani River"
+                   style="width:100%;height:100%;object-fit:cover;object-position:top;cursor:pointer;transition:transform .4s;"
+                   onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                   onclick="openLB('./public/images/project11.png','Indrayani River Tourism Website')">
+              <button onclick="openLB(document.getElementById('p1-img').src,'Indrayani River Tourism')" style="position:absolute;bottom:8px;right:8px;padding:6px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;border:none;cursor:pointer;display:flex;">
+                <i data-lucide="maximize-2" style="width:12px;height:12px;"></i>
+              </button>
+              <div style="position:absolute;top:8px;left:8px;display:flex;gap:6px;">
+                <button id="p1b1" onclick="swImg(1,'./public/images/project11.png',1)" style="width:24px;height:24px;border-radius:50%;background:#6366f1;color:#fff;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">1</button>
+                <button id="p1b2" onclick="swImg(1,'./public/images/project12.png',2)" style="width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#94a3b8;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">2</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- P2 Hackathon -->
+          <div class="card p-6 flex flex-col stagger-item tilt-card" style="position:relative;overflow:visible;animation-delay: 0.25s;">
+            <div class="ribbon">Hackathon</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;background:#0f172a;padding:4px 10px;border-radius:6px;">PROJECT / 002</span>
+            </div>
+            <h3 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Space Grotesk',sans-serif;">Smart To-Do List with Priority Detection</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+              <span class="stag">JavaScript</span><span class="stag">HTML5</span><span class="stag">LocalStorage</span>
+            </div>
+            <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:14px;">Dynamic productivity app built at hackathon to auto-categorize tasks based on real-time urgency metrics.</p>
+            <div style="background:rgba(6,182,212,.08);border-left:2px solid #06b6d4;padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:18px;font-size:12px;color:#94a3b8;">
+              <span style="display:block;font-size:9px;font-family:'JetBrains Mono',monospace;color:#67e8f9;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Problem Statement</span>
+              Built under strict deadline to eliminate manual task-sorting using conditional JS logic.
+            </div>
+            <div style="position:relative;height:180px;background:#0f172a;border-radius:14px;overflow:hidden;border:1px solid rgba(99,102,241,.2);margin-bottom:10px;">
+              <img id="p2-img" src="./public/images/project21.png" alt="Smart ToDo"
+                   style="width:100%;height:100%;object-fit:cover;object-position:top;cursor:pointer;transition:transform .4s;"
+                   onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                   onclick="openLB('./public/images/project21.png','Smart To-Do Dashboard')">
+              <button onclick="openLB(document.getElementById('p2-img').src,'Smart To-Do')" style="position:absolute;bottom:8px;right:8px;padding:6px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;border:none;cursor:pointer;display:flex;">
+                <i data-lucide="maximize-2" style="width:12px;height:12px;"></i>
+              </button>
+              <div style="position:absolute;top:8px;left:8px;display:flex;gap:6px;">
+                <button id="p2b1" onclick="swImg(2,'./public/images/project21.png',1)" style="width:24px;height:24px;border-radius:50%;background:#6366f1;color:#fff;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">1</button>
+                <button id="p2b2" onclick="swImg(2,'./public/images/project22.png',2)" style="width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#94a3b8;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">2</button>
+              </div>
+            </div>
+            <a href="./public/certificates_from_college/datathon_certificate.pdf" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:10px;color:#a5b4fc;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:700;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(99,102,241,.2)'" onmouseout="this.style.background='rgba(99,102,241,.1)'">
+              <i data-lucide="file-text" style="width:13px;height:13px;"></i> View Hackathon Certificate
+            </a>
+          </div>
+
+          <!-- P3 -->
+          <div class="card p-6 flex flex-col stagger-item tilt-card" style="position:relative;animation-delay: 0.35s;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;background:#0f172a;padding:4px 10px;border-radius:6px;">PROJECT / 003</span>
+            </div>
+            <h3 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Space Grotesk',sans-serif;">Digital Voting System Model</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+              <span class="stag">Digital Electronics</span><span class="stag">Logic Design</span><span class="stag">Hardware</span>
+            </div>
+            <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:14px;">Structural digital simulation of a secure electronic voting machine with anti-fraud duplicate-vote prevention.</p>
+            <div style="background:rgba(168,85,247,.08);border-left:2px solid #a855f7;padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:18px;font-size:12px;color:#94a3b8;">
+              <span style="display:block;font-size:9px;font-family:'JetBrains Mono',monospace;color:#d8b4fe;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Problem Statement</span>
+              Bridges digital logic theory and software. Focused on secure state management.
+            </div>
+            <div style="position:relative;height:180px;background:#0f172a;border-radius:14px;overflow:hidden;border:1px solid rgba(99,102,241,.2);">
+              <img id="p3-img" src="./public/images/project31.png.jpeg" alt="Digital Voting"
+                   style="width:100%;height:100%;object-fit:cover;object-position:center;cursor:pointer;transition:transform .4s;"
+                   onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                   onclick="openLB('./public/images/project31.png.jpeg','Digital Voting System Model')">
+              <button onclick="openLB(document.getElementById('p3-img').src,'Digital Voting')" style="position:absolute;bottom:8px;right:8px;padding:6px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;border:none;cursor:pointer;display:flex;">
+                <i data-lucide="maximize-2" style="width:12px;height:12px;"></i>
+              </button>
+              <div style="position:absolute;top:8px;left:8px;display:flex;gap:6px;">
+                <button id="p3b1" onclick="swImg(3,'./public/images/project31.png.jpeg',1)" style="width:24px;height:24px;border-radius:50%;background:#6366f1;color:#fff;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">1</button>
+                <button id="p3b2" onclick="swImg(3,'./public/images/project32.png.jpeg',2)" style="width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.6);color:#94a3b8;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;">2</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- P4 -->
+          <div class="card p-6 flex flex-col stagger-item tilt-card" style="position:relative;animation-delay: 0.45s;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;background:#0f172a;padding:4px 10px;border-radius:6px;">PROJECT / 004</span>
+            </div>
+            <h3 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Space Grotesk',sans-serif;">Algorithmic Problem-Solving Suite</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+              <span class="stag">C</span><span class="stag">C++</span><span class="stag">Data Structures</span><span class="stag">Optimization</span>
+            </div>
+            <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:14px;">A compiled repo of optimized low-level programs solving complex mathematical, sorting, and data-tracking challenges.</p>
+            <div style="background:rgba(16,185,129,.08);border-left:2px solid #10b981;padding:10px 14px;border-radius:0 10px 10px 0;margin-bottom:18px;font-size:12px;color:#94a3b8;">
+              <span style="display:block;font-size:9px;font-family:'JetBrains Mono',monospace;color:#6ee7b7;font-weight:700;text-transform:uppercase;margin-bottom:4px;">Problem Statement</span>
+              Fundamental algorithmic understanding via low-level structures and custom arithmetic.
+            </div>
+            <div style="position:relative;height:180px;background:#0f172a;border-radius:14px;overflow:hidden;border:1px solid rgba(99,102,241,.2);">
+              <img src="./public/images/project4.png" alt="Algo Suite"
+                   style="width:100%;height:100%;object-fit:cover;object-position:top;cursor:pointer;transition:transform .4s;"
+                   onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"
+                   onclick="openLB('./public/images/project4.png','Algorithmic Problem-Solving Suite')">
+              <button onclick="openLB('./public/images/project4.png','Algorithmic Suite')" style="position:absolute;bottom:8px;right:8px;padding:6px;background:rgba(0,0,0,.65);color:#fff;border-radius:8px;border:none;cursor:pointer;display:flex;">
+                <i data-lucide="maximize-2" style="width:12px;height:12px;"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ╔══════════════════════════════╗ -->
+      <!-- ║          EDUCATION           ║ -->
+      <!-- ╚══════════════════════════════╝ -->
+      <section id="sec-education" class="page-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+          <!-- Timeline (Ordered: MIT AOE first -> 10th -> 12th) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="stagger-item" style="animation-delay: 0.05s;">
+              <div class="sec-tag" style="margin-bottom:10px;"><span class="sec-dot"></span>Academic Journey</div>
+              <h2 style="font-size:clamp(28px,4vw,40px);font-weight:900;color:#fff;font-family:'Space Grotesk',sans-serif;letter-spacing:-1px;">Education Timeline</h2>
+              <div style="width:64px;height:3px;background:linear-gradient(90deg,#6366f1,#06b6d4);border-radius:2px;margin-top:10px;"></div>
+            </div>
+
+            <div style="position:relative;border-left:2px solid rgba(99,102,241,.3);padding-left:28px;margin-left:12px;display:flex;flex-direction:column;gap:28px;">
+
+              <!-- 1. Pursuing B.Tech MIT AOE (First, as requested) -->
+              <div style="position:relative;" class="stagger-item" style="animation-delay: 0.15s;">
+                <div class="tdot" style="position:absolute;left:-38px;top:10px;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#06b6d4);border:2px solid #04060f;box-shadow:0 0 10px rgba(99,102,241,.6);"></div>
+                <div class="card p-6">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                    <span style="padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;">MIT Academy of Engineering</span>
+                  </div>
+                  <h3 style="font-weight:800;color:#fff;font-size:16px;margin-bottom:4px;font-family:'Space Grotesk',sans-serif;">MIT Academy of Engineering, Alandi Pune</h3>
+                  <p style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#a5b4fc;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px;">Information Technology · Undergraduate</p>
+                  
+                  <!-- Sem & CGPA Details -->
+                  <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:8px;margin-bottom:14px;">
+                    <div style="background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:10px;padding:8px;text-align:center;">
+                      <span style="display:block;font-size:9px;font-family:'JetBrains Mono',monospace;color:#64748b;text-transform:uppercase;">Sem I SGPA</span>
+                      <span style="font-size:16px;font-weight:800;color:#fff;">8.52</span>
+                    </div>
+                    <div style="background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2);border-radius:10px;padding:8px;text-align:center;">
+                      <span style="display:block;font-size:9px;font-family:'JetBrains Mono',monospace;color:#64748b;text-transform:uppercase;">Sem II SGPA</span>
+                      <span style="font-size:16px;font-weight:800;color:#fff;">9.00</span>
+                    </div>
+                    <div style="background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2);border-radius:10px;padding:8px;text-align:center;">
+                      <span style="display:block;font-size:9px;font-family:'JetBrains Mono',monospace;color:#64748b;text-transform:uppercase;">CGPA</span>
+                      <span style="font-size:16px;font-weight:800;color:#fff;">8.76</span>
+                    </div>
+                  </div>
+
+                  <p style="color:#94a3b8;font-size:12px;line-height:1.7;margin-bottom:12px;">Completed Year 1 coursework with high academic standing, building core expertise in programmatic analysis, logic structure, and quantitative coursework.</p>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <span class="stag">Intro to Programming</span><span class="stag">Digital Logic Design</span>
+                    <span class="stag">Calculus & Linear Algebra</span><span class="stag">Pro Communication</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. 10th Grade CBSE (Second) -->
+              <div style="position:relative;" class="stagger-item" style="animation-delay: 0.25s;">
+                <div class="tdot" style="position:absolute;left:-38px;top:10px;width:18px;height:18px;border-radius:50%;background:#06b6d4;border:2px solid #04060f;box-shadow:0 0 10px rgba(6,182,212,.6);"></div>
+                <div class="card p-6">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span style="padding:4px 10px;border-radius:999px;background:#0f172a;border:1px solid rgba(255,255,255,.15);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;">CBSE Board</span>
+                      <span style="padding:4px 10px;border-radius:999px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);color:#67e8f9;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">93.8%</span>
+                    </div>
+                  </div>
+                  <h3 style="font-weight:800;color:#fff;font-size:16px;margin-bottom:4px;font-family:'Space Grotesk',sans-serif;">Jagdamb Public School, Chandur-Bazar</h3>
+                  <p style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#94a3b8;margin-bottom:12px;text-transform:uppercase;">Amravati, Maharashtra</p>
+                  <p style="color:#94a3b8;font-size:12px;line-height:1.7;margin-bottom:12px;">
+                    Achieved a historic academic milestone by scoring the highest marks in Mathematics in the school's history, setting an all-time record for CBSE 10th Board examinations.
+                  </p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <div class="gallery-thumb" style="height:110px;" onclick="openLB('./public/activities/boards-10th1.png.jpeg','10th CBSE Part 1')"><img src="./public/activities/boards-10th1.png.jpeg" alt="CBSE 1" style="height:100%;"></div>
+                    <div class="gallery-thumb" style="height:110px;" onclick="openLB('./public/activities/boards-10th2.png.jpeg','10th CBSE Part 2')"><img src="./public/activities/boards-10th2.png.jpeg" alt="CBSE 2" style="height:100%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. 12th Grade Science (Third) -->
+              <div style="position:relative;" class="stagger-item" style="animation-delay: 0.35s;">
+                <div class="tdot" style="position:absolute;left:-38px;top:10px;width:18px;height:18px;border-radius:50%;background:#6366f1;border:2px solid #04060f;box-shadow:0 0 10px rgba(99,102,241,.4);"></div>
+                <div class="card p-6">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <span style="padding:4px 10px;border-radius:999px;background:#0f172a;border:1px solid rgba(255,255,255,.15);color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;">State Board · Science</span>
+                      <span style="padding:4px 10px;border-radius:999px;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.3);color:#67e8f9;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;">80%</span>
+                    </div>
+                  </div>
+                  <h3 style="font-weight:800;color:#fff;font-size:16px;margin-bottom:4px;font-family:'Space Grotesk',sans-serif;">Jagdamb Junior College, Chandur Bazar</h3>
+                  <p style="font-size:11px;font-family:'JetBrains Mono',monospace;color:#94a3b8;margin-bottom:12px;text-transform:uppercase;">Amravati, Maharashtra</p>
+                  <p style="color:#94a3b8;font-size:12px;line-height:1.7;margin-bottom:12px;">
+                    Successfully completed junior college studies in the Science stream with rigorous preparation in Physics, Chemistry, and Mathematics, securing an outstanding 80%.
+                  </p>
+                  <div class="gallery-thumb" style="height:160px;" onclick="openLB('./public/activities/boards-12th.png.jpeg','12th Board Scorecard')">
+                    <img src="./public/activities/boards-12th.png.jpeg" alt="12th scorecard" style="height:100%;">
+                    <div style="position:absolute;bottom:8px;left:8px;padding:4px 8px;background:rgba(0,0,0,.75);border-radius:6px;color:#fff;font-size:9px;font-family:'JetBrains Mono',monospace;">12TH SCORECARD — TAP TO EXPAND</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Entrance Exams (Scorecards always fully visible, displaying user's cropped images) -->
+          <div class="lg:col-span-5 space-y-6 stagger-item" style="animation-delay: 0.2s;">
+            <div>
+              <div class="sec-tag" style="margin-bottom:10px;"><span class="sec-dot"></span>National Rankings</div>
+              <h2 style="font-size:clamp(26px,4vw,36px);font-weight:900;color:#fff;font-family:'Space Grotesk',sans-serif;">India's Toughest Entrances</h2>
+              <div style="width:64px;height:3px;background:linear-gradient(90deg,#6366f1,#06b6d4);border-radius:2px;margin-top:10px;"></div>
+            </div>
+
+            <p style="color:#94a3b8;font-size:13px;line-height:1.7;">Conquered and qualified India's most demanding academic exams — JEE Mains, MHT-CET, and JEE Advanced.</p>
+
+            <!-- JEE Advanced -->
+            <div class="card p-4" style="cursor:pointer;" onclick="openLB('./public/activities/jeeadv-result.png.jpeg','JEE Advanced 2024 Scorecard')">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span style="font-size:14px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;"><i data-lucide="award" style="width:18px;height:18px;color:#fbbf24;"></i>JEE Advanced</span>
+                <span style="padding:4px 12px;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;border-radius:999px;text-transform:uppercase;">Qualified ✓</span>
+              </div>
+              <div class="score-card">
+                <img src="./public/activities/jeeadv-result.png.jpeg" alt="JEE Advanced Scorecard">
+              </div>
+              <p style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;margin-top:6px;text-align:center;">Click to view full scorecard</p>
+            </div>
+
+            <!-- JEE Mains -->
+            <div class="card p-4" style="cursor:pointer;" onclick="openLB('./public/activities/jee-result.png.jpeg','JEE Mains 2024 Scorecard')">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span style="font-size:14px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;"><i data-lucide="award" style="width:18px;height:18px;color:#67e8f9;"></i>JEE Mains</span>
+                <span style="padding:4px 12px;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;border-radius:999px;text-transform:uppercase;">Qualified ✓</span>
+              </div>
+              <div class="score-card">
+                <img src="./public/activities/jee-result.png.jpeg" alt="JEE Mains Scorecard">
+              </div>
+              <p style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;margin-top:6px;text-align:center;">Click to view full scorecard</p>
+            </div>
+
+            <!-- MHT-CET -->
+            <div class="card p-4" style="cursor:pointer;" onclick="openLB('./public/activities/mhtcet-result.png.jpeg','MHT-CET 2024 Scorecard')">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span style="font-size:14px;font-weight:800;color:#fff;display:flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;"><i data-lucide="award" style="width:18px;height:18px;color:#a5b4fc;"></i>MHT-CET</span>
+                <span style="padding:4px 12px;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#6ee7b7;border-radius:999px;text-transform:uppercase;">Qualified ✓</span>
+              </div>
+              <div class="score-card">
+                <img src="./public/activities/mhtcet-result.png.jpeg" alt="MHT-CET Scorecard">
+              </div>
+              <p style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;margin-top:6px;text-align:center;">Click to view full scorecard</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ╔══════════════════════════════╗ -->
+      <!-- ║        ACHIEVEMENTS          ║ -->
+      <!-- ╚══════════════════════════════╝ -->
+      <section id="sec-achievements" class="page-section">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:30px;" class="stagger-item" style="animation-delay: 0.05s;">
+          <div>
+            <div class="sec-tag" style="margin-bottom:10px;"><span class="sec-dot"></span>Hall of Fame</div>
+            <h2 style="font-size:clamp(30px,5vw,44px);font-weight:900;color:#fff;line-height:1.1;font-family:'Space Grotesk',sans-serif;letter-spacing:-1px;">Gunjan's Achievements</h2>
+            <div style="width:64px;height:3px;background:linear-gradient(90deg,#6366f1,#06b6d4);border-radius:2px;margin-top:10px;"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+
+          <!-- 1. Scholastic Olympiads & RTSE (Placed 1st, at the top) -->
+          <div class="md:col-span-12 card p-6 stagger-item ach-card" style="animation-delay: 0.15s;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <span class="badge-bounce" style="padding:5px 14px;border-radius:999px;background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.3);color:#d8b4fe;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;text-transform:uppercase;">🏆 Olympiad Gold medalist</span>
+              <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;">Scholastic Records</span>
+            </div>
+            <h3 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Space Grotesk',sans-serif;">Scholastic Olympiads & RTSE Competitions</h3>
+            <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:16px;">
+              Consistently won gold medals and achieved top ranks in Mathematics and Science Olympiads. Scored outstanding ranks in the Rationalist Talent Search Examination (RTSE), reflecting a lifetime of deductive logic and analytical excellence.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-4">
+                <div class="gallery-thumb" style="height:120px;" onclick="openLB('./public/activities/olympiad1.png.jpeg','Class Olympiad Topper')">
+                  <img src="./public/activities/olympiad1.png.jpeg" alt="Olympiad topper" style="height:100%;">
+                </div>
+              </div>
+              <div class="lg:col-span-8 space-y-4">
+                <div>
+                  <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;text-transform:uppercase;display:block;margin-bottom:6px;">Class Olympiads (Maths & Science):</span>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button onclick="openLB('./public/activities/olympiad1.png.jpeg','Olympiad Certificate 1')" style="padding:5px 10px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);border-radius:8px;color:#d8b4fe;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(168,85,247,.22)'" onmouseout="this.style.background='rgba(168,85,247,.1)'">OLYMPIAD 1</button>
+                    <button onclick="openLB('./public/activities/olympiad2.png.jpeg','Olympiad Certificate 2')" style="padding:5px 10px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);border-radius:8px;color:#d8b4fe;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(168,85,247,.22)'" onmouseout="this.style.background='rgba(168,85,247,.1)'">OLYMPIAD 2</button>
+                    <button onclick="openLB('./public/activities/olympiad3.png.jpeg','Olympiad Certificate 3')" style="padding:5px 10px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);border-radius:8px;color:#d8b4fe;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(168,85,247,.22)'" onmouseout="this.style.background='rgba(168,85,247,.1)'">OLYMPIAD 3</button>
+                    <button onclick="openLB('./public/activities/olympiad4.png.jpeg','Olympiad Certificate 4')" style="padding:5px 10px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);border-radius:8px;color:#d8b4fe;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(168,85,247,.22)'" onmouseout="this.style.background='rgba(168,85,247,.1)'">OLYMPIAD 4</button>
+                    <button onclick="openLB('./public/activities/olympiad5.png.jpeg','Olympiad Certificate 5')" style="padding:5px 10px;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.3);border-radius:8px;color:#d8b4fe;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(168,85,247,.22)'" onmouseout="this.style.background='rgba(168,85,247,.1)'">OLYMPIAD 5</button>
+                  </div>
+                </div>
+                <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:10px;">
+                  <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;text-transform:uppercase;display:block;margin-bottom:6px;">Rationalist Talent Search (RTSE):</span>
+                  <div style="display:flex;gap:6px;">
+                    <button onclick="openLB('./public/activities/rtse1.png.jpeg','RTSE Rank Card 1')" style="padding:5px 10px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:8px;color:#a5b4fc;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(99,102,241,.22)'" onmouseout="this.style.background='rgba(99,102,241,.1)'">RTSE 1</button>
+                    <button onclick="openLB('./public/activities/rtse2.png.jpeg','RTSE Rank Card 2')" style="padding:5px 10px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:8px;color:#a5b4fc;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(99,102,241,.22)'" onmouseout="this.style.background='rgba(99,102,241,.1)'">RTSE 2</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Gita Pathan Recitation Victory (Keep layout perfect as requested) -->
+          <div class="md:col-span-7 card p-6 stagger-flip ach-card" style="animation-delay: 0.25s;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+              <span style="padding:5px 14px;border-radius:999px;background:linear-gradient(135deg,#ca8a04,#ea580c);color:#fff;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;text-transform:uppercase;">🏆 Regional Winner</span>
+              <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;">Gita Pathan</span>
+            </div>
+            <h3 style="font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Space Grotesk',sans-serif;">Gita Pathan Recitation Victory</h3>
+            <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:14px;">Secured <strong style="color:#fff;">First Place</strong> in a highly competitive regional 'Gita Pathan' recitation contest — demonstrating dedication, cultural depth, and memory precision.</p>
+            <!-- TOP of newspaper shown so photo + headline is visible -->
+            <div class="gallery-thumb" style="height:170px;margin-bottom:12px;" onclick="openLB('./public/activities/gita.png.jpeg','Gita Pathan Regional News Clip')">
+              <img src="./public/activities/gita.png.jpeg" alt="Gita Recitation newspaper" style="height:100%;object-position:top center;">
+              <div style="position:absolute;bottom:8px;left:8px;padding:4px 10px;background:rgba(0,0,0,.75);border-radius:6px;color:#fff;font-size:9px;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:4px;"><i data-lucide="search" style="width:10px;height:10px;"></i>CLICK TO EXPAND NEWSPAPER</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;text-transform:uppercase;">Gram-Gita:</span>
+              <button onclick="openLB('./public/activities/pathan1.png.jpeg','Gram Gita Contest 1')" style="padding:5px 12px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:8px;color:#a5b4fc;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(99,102,241,.22)'" onmouseout="this.style.background='rgba(99,102,241,.1)'">IMG 1</button>
+              <button onclick="openLB('./public/activities/pathan2.png.jpeg','Gram Gita Contest 2')" style="padding:5px 12px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:8px;color:#a5b4fc;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(99,102,241,.22)'" onmouseout="this.style.background='rgba(99,102,241,.1)'">IMG 2</button>
+              <button onclick="openLB('./public/activities/pathan3.png.jpeg','Gram Gita Contest 3')" style="padding:5px 12px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:8px;color:#a5b4fc;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(99,102,241,.22)'" onmouseout="this.style.background='rgba(99,102,241,.1)'">IMG 3</button>
+              <button onclick="openLB('./public/activities/pathan4.png.jpeg','Gram Gita Contest 4')" style="padding:5px 12px;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:8px;color:#a5b4fc;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;cursor:pointer;transition:background .2s;" onmouseover="this.style.background='rgba(99,102,241,.22)'" onmouseout="this.style.background='rgba(99,102,241,.1)'">IMG 4</button>
+            </div>
+          </div>
+
+          <!-- 3. Public Speaking -->
+          <div class="md:col-span-5 card p-6 flex flex-col justify-between stagger-zoom ach-card" style="animation-delay: 0.3s;">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <span style="padding:5px 14px;border-radius:999px;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.3);color:#67e8f9;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;">🎤 Public Speaking</span>
+                <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;">Leadership & Voice</span>
+              </div>
+              <h3 style="font-size:18px;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Space Grotesk',sans-serif;">Public Speaking & Anchoring</h3>
+              <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:14px;">
+                Active in speech events, cultural anchoring, and scholastic discussions from a young age, showcasing deep verbal articulation, confidence, and leadership.
+              </p>
+            </div>
+            
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;margin-top:auto;">
+              <!-- speech3 (Youngest childhood photo first) -->
+              <div class="gallery-thumb" style="height:95px;" onclick="openLB('./public/activities/speech3.png.jpeg','Childhood Speech and Anchoring')">
+                <img src="./public/activities/speech3.png.jpeg" alt="Youngest Speech" style="height:100%;">
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:8px;font-family:'JetBrains Mono',monospace;text-align:center;font-weight:700;">CHILDHOOD</div>
+              </div>
+              <!-- speech2 (School-age anchoring second) -->
+              <div class="gallery-thumb" style="height:95px;" onclick="openLB('./public/activities/speech2.png.jpeg','Anchoring at school podium')">
+                <img src="./public/activities/speech2.png.jpeg" alt="School speech" style="height:100%;">
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:8px;font-family:'JetBrains Mono',monospace;text-align:center;font-weight:700;">SCHOOL</div>
+              </div>
+              <!-- speech1 (Senior school event, scaled up 2.45 to remove top/bottom black bars) -->
+              <div class="gallery-thumb" style="height:95px; overflow:hidden;" onclick="openLB('./public/activities/speech1.png.jpeg','Speech Competition Event')">
+                <img src="./public/activities/speech1.png.jpeg" alt="Speech Competition" style="width:100%; height:100%; object-fit:cover; object-position:center; transform: scale(2.45);">
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font-size:8px;font-family:'JetBrains Mono',monospace;text-align:center;font-weight:700;">SENIOR</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Early Childhood Merit -->
+          <div class="md:col-span-5 card p-6 flex flex-col justify-between stagger-left ach-card" style="animation-delay: 0.35s;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+                <i data-lucide="award" style="width:18px;height:18px;color:#fbbf24;"></i>
+                <h4 style="font-size:18px;font-weight:800;color:#fff;font-family:'Space Grotesk',sans-serif;">Early Childhood Merit</h4>
+              </div>
+              <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:14px;">
+                Honored with multiple merit awards, outstanding school rank certificates for securing 1st place in class, and sports medals during early education.
+              </p>
+            </div>
+            
+            <div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:4px;margin-top:auto;">
+              <div class="gallery-thumb" style="height:60px;" onclick="openLB('./public/activities/award1.png','Childhood Award 1')"><img src="./public/activities/award1.png" alt="Award 1" style="height:100%;"></div>
+              <div class="gallery-thumb" style="height:60px;" onclick="openLB('./public/activities/award2.png','Childhood Award 2')"><img src="./public/activities/award2.png" alt="Award 2" style="height:100%;"></div>
+              <div class="gallery-thumb" style="height:60px;" onclick="openLB('./public/activities/award3.png','Childhood Award 3')"><img src="./public/activities/award3.png" alt="Award 3" style="height:100%;"></div>
+              <div class="gallery-thumb" style="height:60px;" onclick="openLB('./public/activities/award4.png','Childhood Award 4')"><img src="./public/activities/award4.png" alt="Award 4" style="height:100%;"></div>
+              <div class="gallery-thumb" style="height:60px;" onclick="openLB('./public/activities/award5.png','Childhood Award 5')"><img src="./public/activities/award5.png" alt="Award 5" style="height:100%;"></div>
+            </div>
+          </div>
+
+          <!-- 5. National Mathematics Day -->
+          <div class="md:col-span-7 card p-6 flex flex-col justify-between stagger-right ach-card" style="animation-delay: 0.4s;">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+                <span style="padding:5px 14px;border-radius:999px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.3);color:#a5b4fc;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;text-transform:uppercase;">🥈 2nd Position</span>
+                <span style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;">Maths Day</span>
+              </div>
+              <h3 style="font-size:18px;font-weight:800;color:#fff;margin-bottom:8px;font-family:'Space Grotesk',sans-serif;">National Mathematics Day</h3>
+              <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:14px;">
+                Ranked 2nd in the National Mathematics Day Competition, showcasing quantitative analysis. Designed a poster presenting complex mathematical theories.
+              </p>
+            </div>
+            
+            <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;margin-top:auto;">
+              <div class="gallery-thumb" style="height:80px;" onclick="openLB('./public/activities/math-cert1.png.jpeg','Maths Day Certificate 1')"><img src="./public/activities/math-cert1.png.jpeg" alt="Math cert 1" style="height:100%;"></div>
+              <div class="gallery-thumb" style="height:80px;" onclick="openLB('./public/activities/math-cert2.png.jpeg','Maths Day Certificate 2')"><img src="./public/activities/math-cert2.png.jpeg" alt="Math cert 2" style="height:100%;"></div>
+              <div class="gallery-thumb" style="height:80px;" onclick="openLB('./public/activities/math-poster.png.jpeg','Mathematics Day Poster')"><img src="./public/activities/math-poster.png.jpeg" alt="Math poster" style="height:100%;"></div>
+            </div>
+          </div>
+
+          <!-- 6. Drawing Certifications -->
+          <div class="md:col-span-12 card p-6 stagger-flip ach-card" style="animation-delay: 0.45s;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+              <i data-lucide="palette" style="width:20px;height:20px;color:#ec4899;"></i>
+              <h3 style="font-size:18px;font-weight:800;color:#fff;font-family:'Space Grotesk',sans-serif;">Drawing Certifications</h3>
+              <span style="padding:3px 10px;border-radius:999px;background:rgba(236,72,153,.1);border:1px solid rgba(236,72,153,.3);color:#f9a8d4;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;">3 Certs</span>
+            </div>
+            <p style="color:#94a3b8;font-size:13px;line-height:1.7;margin-bottom:16px;">
+              Earned official certifications in competitive drawing exhibitions. Fine arts training refines visual design sense, spatial awareness, and attention to detail — skills that directly translate into premium frontend UI/UX layouts.
+            </p>
+            <div class="grid grid-cols-3 gap-4">
+              <div class="gallery-thumb" style="height:100px;" onclick="openLB('./public/activities/drawing-cert1.png.jpeg','Drawing Certificate 1')">
+                <img src="./public/activities/drawing-cert1.png.jpeg" alt="Drawing cert 1" style="height:100%;">
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:8px;font-family:'JetBrains Mono',monospace;text-align:center;font-weight:600;">CERT 1</div>
+              </div>
+              <div class="gallery-thumb" style="height:100px;" onclick="openLB('./public/activities/drawing-cert2.png.jpeg','Drawing Certificate 2')">
+                <img src="./public/activities/drawing-cert2.png.jpeg" alt="Drawing cert 2" style="height:100%;">
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:8px;font-family:'JetBrains Mono',monospace;text-align:center;font-weight:600;">CERT 2</div>
+              </div>
+              <div class="gallery-thumb" style="height:100px;" onclick="openLB('./public/activities/drawing-cert3.png.jpeg','Drawing Certificate 3')">
+                <img src="./public/activities/drawing-cert3.png.jpeg" alt="Drawing cert 3" style="height:100%;">
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:8px;font-family:'JetBrains Mono',monospace;text-align:center;font-weight:600;">CERT 3</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ╔══════════════════════════════╗ -->
+      <!-- ║           CONTACT            ║ -->
+      <!-- ╚══════════════════════════════╝ -->
+      <section id="sec-contact" class="page-section">
+        <div style="max-width:720px;margin:0 auto;">
+          <div style="text-align:center;margin-bottom:40px;" class="stagger-item" style="animation-delay: 0.05s;">
+            <div class="sec-tag" style="margin-bottom:12px;display:inline-flex;"><span class="sec-dot"></span>Get In Touch</div>
+            <h2 style="font-size:clamp(30px,5vw,48px);font-weight:900;color:#fff;margin-bottom:12px;font-family:'Space Grotesk',sans-serif;letter-spacing:-1px;">Let's Connect!</h2>
+            <p style="color:#94a3b8;font-size:14px;max-width:480px;margin:0 auto;line-height:1.7;">Whether for engineering discussions, collaborations, or internship opportunities — I'd love to hear from you!</p>
+            <div style="display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap;">
+              <a href="https://github.com/gunjan-builds" target="_blank" style="display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e2e8f0;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;font-family:'Space Grotesk',sans-serif;" onmouseover="this.style.borderColor='rgba(99,102,241,.5)';this.style.background='rgba(99,102,241,.1)'" onmouseout="this.style.borderColor='rgba(255,255,255,.12)';this.style.background='rgba(255,255,255,.05)'">
+                <i data-lucide="github" style="width:16px;height:16px;"></i> GitHub
+              </a>
+              <a href="https://www.linkedin.com/in/gunjan-pohokar-435b12405/" target="_blank" style="display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e2e8f0;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;font-family:'Space Grotesk',sans-serif;" onmouseover="this.style.borderColor='rgba(99,102,241,.5)';this.style.background='rgba(99,102,241,.1)'" onmouseout="this.style.borderColor='rgba(255,255,255,.12)';this.style.background='rgba(255,255,255,.05)'">
+                <i data-lucide="linkedin" style="width:16px;height:16px;"></i> LinkedIn
+              </a>
+              <a href="mailto:gunjanpohokar2@gmail.com" style="display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.35);color:#a5b4fc;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;font-family:'Space Grotesk',sans-serif;" onmouseover="this.style.background='rgba(99,102,241,.22)'" onmouseout="this.style.background='rgba(99,102,241,.12)'">
+                <i data-lucide="mail" style="width:16px;height:16px;"></i> Email Me
+              </a>
+            </div>
+          </div>
+
+          <div class="card p-8 stagger-item" style="animation-delay: 0.15s;">
+            <form onsubmit="handleForm(event)" style="display:flex;flex-direction:column;gap:18px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <div>
+                  <label style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Your Name</label>
+                  <input type="text" id="f-name" required placeholder="Enter your full name" class="inp">
+                </div>
+                <div>
+                  <label style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Your Email</label>
+                  <input type="email" id="f-email" required placeholder="Enter your email" class="inp">
+                </div>
+              </div>
+              <div>
+                <label style="font-size:10px;font-family:'JetBrains Mono',monospace;color:#64748b;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Message</label>
+                <textarea id="f-msg" required rows="5" placeholder="Type your message here..." class="inp" style="resize:none;"></textarea>
+              </div>
+              <button type="submit" class="send-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;font-size:15px;font-weight:700;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;transition:transform .2s,opacity .2s;width:100%;" onmouseover="this.style.transform='translateY(-2px)';this.style.opacity='.9'" onmouseout="this.style.transform='translateY(0)';this.style.opacity='1'">
+                <i data-lucide="send" style="width:16px;height:16px;"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ░░ FOOTER ░░ -->
+    <footer style="border-top:1px solid rgba(99,102,241,.15);background:#030508;padding:36px 16px;text-align:center;">
+      <div style="max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:15px;font-family:'Space Grotesk',sans-serif;">G</div>
+          <span style="font-weight:800;font-size:16px;color:#fff;font-family:'Space Grotesk',sans-serif;">Gunjan Satish Pohokar</span>
+        </div>
+        <div style="display:flex;gap:20px;font-family:'JetBrains Mono',monospace;font-size:12px;">
+          <a href="https://github.com/gunjan-builds" target="_blank" style="color:#64748b;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#a5b4fc'" onmouseout="this.style.color='#64748b'">GitHub</a>
+          <a href="https://www.linkedin.com/in/gunjan-pohokar-435b12405/" target="_blank" style="color:#64748b;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#a5b4fc'" onmouseout="this.style.color='#64748b'">LinkedIn</a>
+          <a href="mailto:gunjanpohokar2@gmail.com" style="color:#64748b;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='#67e8f9'" onmouseout="this.style.color='#64748b'">Email</a>
+        </div>
+        <p style="color:#334155;font-family:'JetBrains Mono',monospace;font-size:11px;">© 2026 Gunjan Satish Pohokar · MIT Academy of Engineering · All Rights Reserved</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ░░ LIGHTBOX ░░ -->
+  <div id="lb" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);backdrop-filter:blur(14px);z-index:9998;align-items:center;justify-content:center;padding:16px;" onclick="closeLB()">
+    <div style="background:#0a0f1e;border-radius:20px;border:1px solid rgba(99,102,241,.4);padding:16px;max-width:900px;width:100%;position:relative;box-shadow:0 40px 120px rgba(99,102,241,.25);" onclick="event.stopPropagation()">
+      <button onclick="closeLB()" style="position:absolute;top:12px;right:12px;padding:8px;background:rgba(255,255,255,.07);color:#fff;border-radius:10px;border:none;cursor:pointer;display:flex;transition:background .2s;" onmouseover="this.style.background='rgba(239,68,68,.25)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">
+        <i data-lucide="x" style="width:16px;height:16px;"></i>
+      </button>
+      <div style="max-height:75vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#060a18;border-radius:14px;border:1px solid rgba(99,102,241,.15);position:relative;">
+        <img id="lb-img" src="" alt="" style="max-height:75vh;max-width:100%;object-fit:contain;display:block;transition:all 0.3s ease;">
+      </div>
+      <div style="margin-top:14px;font-family:'JetBrains Mono',monospace;">
+        <span style="font-size:10px;color:#6366f1;display:block;text-transform:uppercase;font-weight:700;letter-spacing:1px;margin-bottom:4px;">// Verification View</span>
+        <h4 id="lb-title" style="font-weight:800;color:#fff;font-size:16px;font-family:'Space Grotesk',sans-serif;"></h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- ░░ JAVASCRIPT ░░ -->
+  <script>
+    lucide.createIcons();
+
+    // ── SPLASH ──
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('splash').classList.add('out'), 2400);
+    });
+
+    // ── PARTICLES ──
+    const container = document.getElementById('particles');
+    const colors = ['#6366f1','#06b6d4','#a855f7','#ec4899','#f59e0b'];
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement('div');
+      const size = Math.random() * 4 + 2;
+      p.className = 'particle';
+      p.style.cssText = `
+        width:${size}px;height:${size}px;
+        left:${Math.random()*100}%;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        opacity:.5;
+        animation-duration:${Math.random()*18+12}s;
+        animation-delay:${Math.random()*12}s;
+      `;
+      container.appendChild(p);
+    }
+
+    // ── DANCING NAME (Sleek Tech Color theme with geometric Space Grotesk styling) ──
+    const letters = 'POHOKAR'.split('');
+    const lColors = ['#cbd5e1', '#e2e8f0', '#f8fafc', '#cbd5e1', '#38bdf8', '#06b6d4', '#6366f1'];
+    const dnEl = document.getElementById('dname');
+    letters.forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.className = 'd-char';
+      s.textContent = ch;
+      s.style.color = lColors[i % lColors.length];
+      s.style.animationDelay = `${i * 0.13}s`;
+      s.style.fontSize = 'clamp(50px,7vw,80px)';
+      s.style.fontWeight = '900';
+      s.style.lineHeight = '1';
+      s.style.fontFamily = "'Space Grotesk', sans-serif";
+      s.style.textShadow = '0 0 12px rgba(6, 182, 212, 0.2)';
+      dnEl.appendChild(s);
+    });
+
+    // ── TYPEWRITER ──
+    const roles = ['IT Engineering Undergraduate','Math Enthusiast','Problem Solver & Builder','Web Developer','Logic Design Fanatic'];
+    let ri = 0, ci = 0, del = false;
+    const tw = document.getElementById('twrole');
+    function typeIt() {
+      const cur = roles[ri];
+      if (!del) { tw.textContent = cur.slice(0, ++ci); if (ci === cur.length) { del = true; setTimeout(typeIt, 2200); return; } }
+      else { tw.textContent = cur.slice(0, --ci); if (ci === 0) { del = false; ri = (ri + 1) % roles.length; } }
+      setTimeout(typeIt, del ? 50 : 80);
+    }
+    setTimeout(typeIt, 2700);
+
+    // ── SPA NAVIGATION ──
+    const sections = ['about','projects','education','achievements','contact'];
+    const animMap = {
+      'stagger-item':  'fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both',
+      'stagger-left':  'fadeInLeft 0.65s cubic-bezier(0.16, 1, 0.3, 1) both',
+      'stagger-right': 'fadeInRight 0.65s cubic-bezier(0.16, 1, 0.3, 1) both',
+      'stagger-zoom':  'zoomIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both',
+      'stagger-flip':  'flipIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both',
+    };
+
+    function showSection(id) {
+      sections.forEach(s => {
+        const sec = document.getElementById('sec-' + s);
+        const nav = document.getElementById('nav-' + s);
+        if (s === id) {
+          sec.classList.add('active');
+          if (nav) nav.classList.add('active');
+
+          // Re-trigger all animation classes
+          const classes = Object.keys(animMap);
+          classes.forEach(cls => {
+            const items = sec.querySelectorAll('.' + cls);
+            items.forEach((item, index) => {
+              item.style.animation = 'none';
+              item.offsetHeight;
+              item.style.animation = animMap[cls];
+              item.style.animationDelay = `${index * 0.09}s`;
+            });
+          });
+
+          // Skill bars (about section)
+          if (id === 'about') {
+            setTimeout(() => {
+              document.querySelectorAll('.skill-bar[data-pct]').forEach(bar => {
+                bar.style.width = bar.getAttribute('data-pct');
+              });
+            }, 350);
+          }
+
+        } else {
+          sec.classList.remove('active');
+          if (nav) nav.classList.remove('active');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // ── 3D TILT ON CARDS ──
+    document.addEventListener('mousemove', (e) => {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / (rect.width / 2);
+        const dy = (e.clientY - cy) / (rect.height / 2);
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 1.5) {
+          card.style.transform = `perspective(800px) rotateY(${dx * 6}deg) rotateX(${-dy * 4}deg) translateY(-6px)`;
+          card.style.boxShadow = `${-dx*12}px ${dy*12}px 40px rgba(99,102,241,0.22)`;
+        } else {
+          card.style.transform = '';
+          card.style.boxShadow = '';
+        }
+      });
+    });
+    document.addEventListener('mouseleave', () => {
+      document.querySelectorAll('.tilt-card').forEach(c => {
+        c.style.transform = '';
+        c.style.boxShadow = '';
+      });
+    });
+
+    // ── MOBILE MENU ──
+    function toggleMenu() {
+      const m = document.getElementById('mob-menu');
+      const hidden = m.classList.toggle('hidden');
+      document.getElementById('menu-ico').setAttribute('data-lucide', hidden ? 'menu' : 'x');
+      lucide.createIcons();
+    }
+    function closeMenu() {
+      document.getElementById('mob-menu').classList.add('hidden');
+      document.getElementById('menu-ico').setAttribute('data-lucide', 'menu');
+      lucide.createIcons();
+    }
+
+    // ── IMAGE SWITCH ──
+    function swImg(id, src, idx) {
+      const img = document.getElementById('p' + id + '-img');
+      if (img) img.src = src;
+      ['1','2'].forEach(n => {
+        const b = document.getElementById('p' + id + 'b' + n);
+        if (!b) return;
+        b.style.background = (n == idx) ? '#6366f1' : 'rgba(0,0,0,.6)';
+        b.style.color = (n == idx) ? '#fff' : '#94a3b8';
+      });
+    }
+
+    // ── LIGHTBOX (With Custom Zoom for speech1, scorecards show full as they are already cropped) ──
+    function openLB(src, title) {
+      const img = document.getElementById('lb-img');
+      img.src = src;
+      document.getElementById('lb-title').textContent = title;
+      
+      // Reset defaults
+      img.style.transform = 'none';
+      img.style.transformOrigin = 'initial';
+      
+      // Crop speech1 to remove letterboxed black bars
+      if (src.includes('speech1')) {
+        img.style.transform = 'scale(2.45)';
+        img.style.transformOrigin = 'center';
+      }
+
+      const lb = document.getElementById('lb');
+      lb.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLB() {
+      document.getElementById('lb').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+
+    // ── FORM ──
+    function handleForm(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type=submit]');
+      const origText = btn.innerHTML;
+      btn.innerHTML = '<span style="display:flex;align-items:center;gap:8px;"><i data-lucide="check-circle" style="width:16px;height:16px;"></i> Sent!</span>';
+      btn.style.background = 'linear-gradient(135deg,#10b981,#06b6d4)';
+      lucide.createIcons();
+      setTimeout(() => {
+        btn.innerHTML = origText;
+        btn.style.background = '';
+        lucide.createIcons();
+        e.target.reset();
+      }, 2600);
+    }
+
+    // ── INIT: trigger skill bars on page load since about is default ──
+    setTimeout(() => {
+      document.querySelectorAll('.skill-bar[data-pct]').forEach(bar => {
+        bar.style.width = bar.getAttribute('data-pct');
+      });
+    }, 2800);
+  </script>
+
+</body>
+</html>

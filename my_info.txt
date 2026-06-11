@@ -1,0 +1,119 @@
+# =============================================================
+# PORTFOLIO DATA FOR GOOGLE ANTIGRAVITY AGENT
+# =============================================================
+
+[BASIC INFORMATION]
+Full Name: GUNJAN SATISH POHOKAR
+Professional Title: Information Technology Engineering Undergraduate
+Location: Chandur-Bazar Tq, Amravati Dist, Maharashtra, India
+Email: gunjanpohokarofficial2@gmail.com
+LinkedIn: https://www.linkedin.com/in/gunjan-pohokar-435b12405/
+GitHub: https://github.com/gunjan-builds
+profile photo- Use the image "profile-photo.jpg" from the public directory.
+
+
+Tagline: Engineering undergraduate bridging foundational structural logic, engineering mathematics, and hardware fundamentals with modern software development. Passionate about building clean, efficient solutions to real-world problems.
+
+[ABOUT ME]
+Bio: I have successfully completed my first year of engineering, building a rock-solid foundation in analytical problem-solving, algorithmic thinking, and core scientific principles. I thrive at the intersection of mathematical logic and technical execution. Currently, I am actively diving deep into data structures, algorithms to expand my practical engineering toolkit and build impactful, responsive digital experiences.
+
+[MY TOOLKIT / SKILLS]
+- Programming Languages: [C, C++, Python, HTML, CSS]
+- Core Engineering Fundamentals: Problem Solving, Structural Logic, Digital Electronics
+- Developer Tools & Workflows: GitHub, VS Code, Google Antigravity, Google Colab
+
+[ACADEMIC TIMELINE]
+-10th - Scored 93.8% in CBSE Board 
+        school - Jagdamb Public School, chandur-bazar, Amravati
+-12th - Scored 80% in State Board
+        college - Jagdamb Junior College, chandur bazar, Amravati
+-PURSUING ENGINEERING
+- Year 1 (Completed): MIT Academy of Engineering, Alandi Pune
+  * Degree Focus: B.Tech in Information Technology
+  * Key Coursework: Introduction to Programming, Digital Logic Design, Calculus & Linear Algebra, Professional Communication.
+
+
+[FEATURED PROJECTS]
+
+### Project 1: Indrayani River Tourism Website
+- Core Hook: A localized, responsive web application designed to promote regional tourism and showcase the cultural and ecological significance of the Indrayani River.
+- Context/Problem: Built to solve the lack of centralized, accessible travel and historical information for regional tourists. Focused on creating an intuitive, visually engaging user interface with smooth navigation.
+- Tech Stack Used: HTML5, CSS3, JavaScript, Responsive Web Design
+- Visual Asset: Use the image "project11.png" and "project12.png" from the public directory.
+
+### Project 2: Smart To-Do List with Priority Detection
+- Core Hook: A dynamic productivity web application that automatically categorizes and sorts user tasks based on urgency and priority metrics.
+- Context/Problem: Developed to improve personal time management workflows by eliminating manual sorting. Implemented conditional logic algorithms to dynamically update the task queue list in real-time.
+- Tech Stack Used: JavaScript (ES6+), HTML5, CSS3
+- Visual Asset: Use the image "project21.png" and "project22.png" from the public directory.
+
+### Project 3: Digital Voting System Model
+- Core Hook: A structural digital simulation of a secure, electronic voting machine designed to handle data tallying and prevent fraudulent duplicate voting.
+- Context/Problem: Built as a foundational engineering lab project to bridge the gap between digital logic design theory and software implementation. Focused on secure state management and strict input validation.
+- Tech Stack Used: Digital Electronics
+- Visual Asset: Use the image "project31.png" and "project32.png"  from the public directory.
+
+### Project 4: Algorithmic Problem-Solving Suite
+- Core Hook: A compiled repository of optimized low-level programs written to solve complex mathematical, sorting, and data-tracking challenges.
+- Visual Asset: Use the image "project4.png" from the public directory.
+
+[CONTACT SECTION]
+Form Fields Required: Gunjan Satish Pohokar, gunjanpohokarofficial2@gmail.com
+Call to Action Text: Let's Connect! Whether you want to discuss engineering concepts, collaborative projects, or potential internship opportunities, my inbox is open.
+
+[OTHER IMAGES DETAILS][ACHIEVEMENTS & GALLERY]
+# ... existing achievements ...
+I have added many more images to activities folder in public directory.
+-core hook : public speaking competitions like speech, anchoring in schools.
+- Visual Asset: Use the image "speech1.png" and "speech2.png" and "speech3.png" from activities folder in the public directory.
+
+-core hook : have participated in many olympiad exams like maths and science and topped in my class.
+- Visual Asset: Use the image "olympiad1.png" and "olympiad2.png" and "olympiad3.png" and "olympiad4.png" and "olympiad5.png" from activities folder in the public directory.
+
+-core hook : have participated in Rationalist Talent Search Examination(RTSE).
+- Visual Asset: Use the image "rtse1.png" and "rtse2.png" from activities folder in the public directory.
+
+-core hook : got many awards in school since i was a child.
+- Visual Asset: Use the image "award1.png" and "award2.png" and "award3.png" and "award4.png" and "award5.png" from activities folder in the public directory.
+
+# Distinction in Regional Cultural Competition
+- Description: Secured FIRST PLACE in a highly competitive regional 'Gita Pathan' (Gita Recitation) contest, demonstrating dedication, precision, and a deep commitment to mastering complex disciplines. This early success highlights a foundational drive for excellence that I now apply to my engineering studies.
+- Visual Asset: Use the image "gita.png" from activities folder from activities folder from the public directory. 
+
+# Academic Excellence & Media Recognition
+- Description: Publicly recognized in regional newspapers for consecutive academic excellence, securing a top-tier 93.8% in CBSE 10th Boards (Jagdamb Public School) and a highly competitive 80% in State Board 12th Science (Jagdamb Junior College). This track record showcases a long-standing dedication to high performance, discipline, and analytical mastery.
+- Visual Asset 1 (10th Grade): Use the image "boards-10th1.png" and "boards-10th2.png" from activities folder from the public directory.
+- Visual Asset 2 (12th Grade): Use the image "boards-12th.png" from activities folder from activities folder from the public directory.
+
+# National Mathematics Day Competition
+- Description: Participated and earned certification and ranked 2nd in the National Mathematics Day Competition, showcasing strong analytical abilities, quantitative aptitude, and a deep-rooted passion for complex problem-solving.
+- Visual Asset: Use the image "math-cert1.png" and "math-cert2.png" from activities folder from the public directory.
+
+# Participated in Regional Cultural Competition
+- Description: Participated in a highly competitive regional 'Gita Pathan' (Gita Recitation) contest and Gram-Gita Jivan Contest, demonstrating dedication, exceptional memory precision, and a deep commitment to mastering complex disciplines.
+- Visual Asset: Use the image "pathan1.png" and "pathan2.png" and "pathan3.png" and "pathan4.png" from activities folder from the public directory.
+
+# Creative Arts & Drawing Competition
+- Description: Earned recognition and certification in a competitive drawing exhibition. This pursuit refines my visual design sense, spatial awareness, and attention to detail—skills that directly translate into crafting beautiful user interfaces (UI/UX) in frontend engineering.
+- Visual Asset: Use the image "drawing-cert1.png" and "drawing-cert2.png" and "drawing-cert3.png" from activities folder from the public directory.
+
+# National Mathematics Day Poster Presentation
+- Description: Designed and presented a informative poster for a college-level competition on National Mathematics Day. This experience allowed me to visually conceptualize complex mathematical theories and communicate advanced quantitative ideas effectively to an audience, blending analytical logic with creative presentation layout design.
+- Visual Asset: Use the image "math-poster.png" from activities folder from the public directory.
+
+# Qualification in India's Toughest Engineering Entrances (JEE Advanced, Mains & MHT-CET)
+- Description: Conquered and qualified through India’s most demanding academic gauntlets—including JEE Mains, MHT-CET, and JEE Advanced (nationally revered as one of the toughest and most competitive entrance exams in the world). Standing out among millions of applicants required mastering advanced multi-concept physics, complex chemical thermodynamics, and deep algorithmic mathematics. This milestone proves a high-caliber capacity for analytical reasoning, absolute mental stamina, and an elite engineering problem-solving mindset under intense competitive pressure.
+- Visual Asset 1 (JEE Scorecard): Use the image "jee-result.png" and "jeeadv-result.png" from activities folder from the public directory.
+- Visual Asset 2 (MHT-CET Scorecard): Use the image "mhtcet-result.png" from activities folder from the public directory.
+
+### Project 2: Smart To-Do List with Priority Detection (Hackathon Project)
+- Core Hook: A dynamic productivity web application developed and launched during a fast-paced college hackathon to automatically categorize and sort tasks based on real-time urgency metrics.
+- Context/Problem: Built under a strict competitive deadline to eliminate manual task-sorting inefficiency. Implemented clean, conditional JavaScript logic to dynamically update and re-order the task queue based on priority weights, ensuring critical tasks are always highlighted first.
+- Tech Stack Used: JavaScript, HTML5, CSS3, LocalStorage API, Responsive UI Design
+- Visual Asset 1 (Screenshot): Use the image "project21.png"and "project21.png" from images from the public directory.
+- Visual Asset 2: Got participation Certificate, use the pdf "datathon_certificate" from images from the public repository.
+
+### Technical Certifications & Completed Coursework
+- Description: Completed multiple professional technical courses during my first year, earning certifications in core programming paradigms, web development technologies, and foundational computer science tracks.
+- Visual Asset: Use the folder "certificates_from_college" from the public directory.All my certificates are there.
+
